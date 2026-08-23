@@ -1,3 +1,4 @@
+import { animate } from "./helpers";
 const calc = (price = 100) => {
   const calcBlock = document.querySelector(".calc-block");
   const calcType = document.querySelector(".calc-type");
@@ -37,28 +38,20 @@ const calc = (price = 100) => {
     if (animationId !== null) {
       cancelAnimationFrame(animationId);
     }
-    const startValue = 0;
+
     const targetValue = Math.round(target);
     const duration = 500;
-    let startTime = null;
 
-    function step(timestep) {
-      if (startTime === null) {
-        startTime = timestep;
-      }
-      const elapsed = timestep - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const current = startValue + (targetValue - startValue) * progress;
-
-      calcTotal.textContent = Math.round(current);
-      if (progress < 1) {
-        animationId = requestAnimationFrame(step);
-      } else {
-        calcTotal.textContent = targetValue;
-        animationId = null;
-      }
-    }
-    animationId = requestAnimationFrame(step);
+    animationId = animate({
+      duration,
+      timing(timeFraction) {
+        return timeFraction;
+      },
+      draw(progress) {
+        const current = Math.round(targetValue * progress);
+        calcTotal.textContent = current;
+      },
+    });
   };
   calcBlock.addEventListener("input", (e) => {
     if (
@@ -66,8 +59,9 @@ const calc = (price = 100) => {
       e.target === calcSquare ||
       e.target === calcCount ||
       e.target === calcDays
-    )
+    ) {
       countCalc();
+    }
   });
 };
 export default calc;
