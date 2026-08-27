@@ -7,6 +7,7 @@ import tabs from "./modules/tabs";
 import slider from "./modules/slider";
 import swiperCarousel from "./modules/swiper";
 import calc from "./modules/calculator";
+import sendForm from "./modules/sendForm";
 
 timer("21 december 2026");
 toggleMenu();
@@ -28,4 +29,13 @@ scrollButton.addEventListener("click", (e) => {
   const target = document.getElementById("service-block");
   if (target) smoothScroll(target);
 });
-calc(100)
+calc(100);
+sendForm({
+  formId: "form1",
+  someElem: [
+    {
+      type: "block",
+      id: "total",
+    },
+  ],
+});
