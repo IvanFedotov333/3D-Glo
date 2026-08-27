@@ -53,7 +53,11 @@ const sendForm = ({ formId, someElem = [] }) => {
     const formData = new FormData(form);
     const formBody = {};
 
-    statusBlock.textContent = loadText;
+    statusBlock.innerHTML = `
+  <div class="sk-chasing-dots">
+    <div class="sk-child sk-dot-1"></div>
+    <div class="sk-child sk-dot-2"></div>
+  </div>`;
     form.append(statusBlock);
 
     formData.forEach((val, key) => {
