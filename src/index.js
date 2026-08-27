@@ -39,3 +39,5 @@ sendForm({
     },
   ],
 });
+sendForm({ formId: "modalForm" });
+sendForm({ formId: "contactForm" });

@@ -7,7 +7,34 @@ const sendForm = ({ formId, someElem = [] }) => {
 
   const validate = (list) => {
     let success = true;
-
+    list.forEach((input) => {
+      const value = input.value.trim();
+      const name = input.name;
+      if (value === "") {
+        success = false;
+        input.style.border = "2px solid red";
+        return;
+      }
+      let regex;
+      switch (name) {
+        case "user_phone":
+          regex = /^[0-9+\-()]+$/;
+          break;
+        case "user_name":
+          regex = /^[а-яА-ЯёЁ\s]+$/;
+          break;
+        case "user_message":
+          regex = /^[а-яА-ЯёЁ0-9\s.,!?;:()\-"']+$/;
+          break;
+        default:
+          regex = null;
+      }
+      if (regex && !regex.test(value)) {
+        success = false;
+      } else {
+        input.style.border = "";
+      }
+    });
     return success;
   };
 
@@ -22,7 +49,7 @@ const sendForm = ({ formId, someElem = [] }) => {
   };
 
   const submitForm = () => {
-    const formElements = form.querySelectorAll("input");
+    const formElements = form.querySelectorAll("input, textarea");
     const formData = new FormData(form);
     const formBody = {};
 
